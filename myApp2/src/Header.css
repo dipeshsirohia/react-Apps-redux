@@ -1,0 +1,10 @@
+.nav{
+    height:100px;
+    background-color: rgb(91, 151, 151);
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    font-size: xx-large;
+    
+}
+
