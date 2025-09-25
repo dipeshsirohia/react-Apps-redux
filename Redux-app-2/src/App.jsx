@@ -12,12 +12,14 @@ import Description from './features/Description'
 import Images from './features/Images'
 import Navbar from './features/Navbar'
 import Prices from './features/Prices'
+import ProductPage from './features/ProductPage'
+import UserPage from './features/UserPage'
 function App() {
   
 
   return (
     <>
-       <BrowserRouter>
+       {/* <BrowserRouter>
         <Navbar/>
       <Routes>
         <Route path='/' element={<Home/>}></Route>
@@ -25,8 +27,9 @@ function App() {
          <Route path='/images' element = {<Images/>}></Route> 
          <Route path='/prices' element ={<Prices/>}></Route> 
        </Routes>
-      </BrowserRouter> 
-     
+      </BrowserRouter>  */}
+      {/* <ProductPage/> */}
+     <UserPage/>
     </>
   )
 }

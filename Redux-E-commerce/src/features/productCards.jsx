@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import useFormat from '../hooks/useFormat'
 import useTheme from '../hooks/useTheme'
 const productCards = () => {
-   const isAuth = useSelector((state)=>state.auth.value)
+    const isAuth = useSelector((state)=>state.auth.value)
     let products = useSelector((state)=>state.api.products)
     const category = useSelector((state)=>state.category.value)
     const query = useSelector((state)=>state.search.query)
@@ -16,7 +16,7 @@ const productCards = () => {
     const Navigate = useNavigate() 
     const {format,ChangeFormat} = useFormat()
     
-    
+    console.log("productCard>>>",format)
     const {theme,ChangeTheme} = useTheme()
 
     if(category){
@@ -75,7 +75,8 @@ const productCards = () => {
     </div>
 </div>
     {/* ================= */}
-    {format && <div className='flex flex-wrap space-x-5 space-y-5  justify-center'>
+    {products.length>0?<div>
+       {format && <div className='flex flex-wrap space-x-5 space-y-5  justify-center'>
         {products.filter((el)=>`${el.title} ${el.description} ${el.category}`.toLowerCase().includes(query.toLowerCase())).map((prd)=>(
         <div key={prd.id}   className={theme?'bg-slate-100 flex  flex-col w-70 space-y-5  items-center p-5':'bg-slate-800   flex flex-col w-70 space-y-5  items-center p-5'} onClick={()=>Navigate(`/productdetail/${prd.id}`)}>
         <img className='h-50' src={prd.image} alt="" />
@@ -142,6 +143,11 @@ const productCards = () => {
     </tbody>
   </table>
 </div>}
+      </div>:
+      <div className=' flex items-center flex-col'><img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Loading_icon.gif" alt="loader" />
+         <p className='text-5xl'>Loading...</p>
+      </div>}
+       
     </>
   )
 }

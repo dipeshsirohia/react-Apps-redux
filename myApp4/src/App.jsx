@@ -49,7 +49,7 @@ const [data,setData]=useState(BlogData)
 
       {/* <SignupForm/> */}
       {/* <Category/> */}
-      <Fetch/>
+      <Fetch1/>
     </>
   )
 }

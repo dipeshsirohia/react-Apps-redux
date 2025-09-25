@@ -5,7 +5,8 @@ import  mulReducer from './Slices/mulSlice'
 import divReducer from './Slices/divSlice'
 import authReducer from './Slices/AuthSlice'
 import apiReducer from './Slices/fetchApiSlice'
-
+import productReducer from './Slices/asyncThunkSlice'
+import userReducer from './Slices/asyncThunkSlice2'
 export const store = configureStore({
     reducer:{
         add:addReducer,
@@ -14,5 +15,7 @@ export const store = configureStore({
         div:divReducer,
         auth:authReducer,
         api:apiReducer,
+        products:productReducer,
+        user:userReducer,
     },
 })

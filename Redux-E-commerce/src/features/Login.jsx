@@ -59,23 +59,48 @@ const Login = () => {
         
     }
   return (
-    <div className='flex flex-col mt-10 justify-center items-center space-y-10 '>
-        <h1 className='text-4xl'>Login Form</h1>
-    <div className='bg-sky-100 h-80 w-60 flex flex-col border-4 p-2'>
-      <form onSubmit={handleSubmit} className='flex flex-col justify-center '>
-        <label >Enter Username : </label>
-        <input className='border-2' value={form.username} onChange={(e)=>setForm({...form,username:e.target.value})} type="text"  />
-       {error.username && <p className='text-red-500'>{error.username}</p>}
-
-        <label >Enter Password : </label>
-        <input className='border-2' value={form.password} onChange={(e)=>setForm({...form,password:e.target.value})} type="Password" />
-        {error.password && <p className='text-red-500'>{error.password}</p>}
-
-         <button className='bg-green-500 font-bold text-amber-50 mt-10'>Login</button>
-      </form>
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-r from-sky-400 to-blue-600">
+  <div className="bg-white shadow-2xl rounded-2xl w-96 p-8 flex flex-col space-y-6">
+    <h1 className="text-3xl font-bold text-center text-gray-700">Login Form</h1>
+    
+    <form onSubmit={handleSubmit} className="flex flex-col space-y-4">
+      {/* Username */}
+      <div>
+        <label className="block text-sm font-semibold text-gray-600">Username</label>
+        <input
+          type="text"
+          value={form.username}
+          onChange={(e) => setForm({ ...form, username: e.target.value })}
+          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-700 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-400 outline-none"
+          placeholder="Enter your username"
+        />
+        {error.username && <p className="text-red-500 text-sm">{error.username}</p>}
       </div>
-       
-    </div>
+
+      {/* Password */}
+      <div>
+        <label className="block text-sm font-semibold text-gray-600">Password</label>
+        <input
+          type="password"
+          value={form.password}
+          onChange={(e) => setForm({ ...form, password: e.target.value })}
+          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-700 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-400 outline-none"
+          placeholder="Enter your password"
+        />
+        {error.password && <p className="text-red-500 text-sm">{error.password}</p>}
+      </div>
+
+      {/* Button */}
+      <button
+        type="submit"
+        className="mt-6 w-full rounded-lg bg-blue-500 py-2 font-semibold text-white transition duration-200 hover:bg-blue-600 hover:shadow-md"
+      >
+        Login
+      </button>
+    </form>
+  </div>
+</div>
+
   )
 }
 
